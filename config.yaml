@@ -1,0 +1,24 @@
+# Read by pipeline/orchestrator.py. Command-line flags override these.
+project:
+  output_dir: "./output"
+video:
+  resolution: 720          # 720 or 1080 (the model renders 720p; 1080 upscales)
+  fps: 24
+  default_clip_duration: 6 # longest shot; minimax/video-01 makes about 6 s
+backend:
+  primary: "replicate"     # replicate, or local (test patterns, free)
+  replicate:
+    model: "minimax/video-01"
+llm:
+  provider: "huggingface"  # huggingface, openai or ollama
+  model: "meta-llama/Llama-3.1-8B-Instruct"
+audio:
+  tts:
+    engine: "auto"         # auto (Windows voice on Windows, else bark), windows, bark
+    voice: "v2/en_speaker_6"  # bark only
+quality:
+  max_retries: 3
+  retry_delay: 10
+budget:
+  cost_per_clip_usd: 0.50  # estimate; check the current price on replicate.com
+  max_cost_usd: 5          # run is refused above this

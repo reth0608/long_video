@@ -1,0 +1,126 @@
+{
+  "name": "ai-video-pipeline",
+  "version": "1.0.0",
+  "description": "End-to-end AI video generation pipeline for creating 15-20 minute videos from text prompts",
+  "author": "VideoPipeline Architect",
+  "license": "MIT",
+  "created": "2026-01-16",
+  "hardware_requirements": {
+    "minimum": {
+      "ram": "16GB",
+      "gpu": "None (cloud execution)",
+      "storage": "50GB"
+    },
+    "recommended": {
+      "ram": "64GB",
+      "gpu": "24GB VRAM (for local execution)",
+      "storage": "200GB"
+    }
+  },
+  "files": [
+    {
+      "path": "pipeline/__init__.py",
+      "purpose": "Package initializer",
+      "type": "python"
+    },
+    {
+      "path": "pipeline/orchestrator.py",
+      "purpose": "Main pipeline coordinator - runs end-to-end generation",
+      "type": "python",
+      "entry_point": true
+    },
+    {
+      "path": "pipeline/scene_splitter.py",
+      "purpose": "Splits user prompt into discrete scenes using LLM",
+      "type": "python"
+    },
+    {
+      "path": "pipeline/shot_planner.py",
+      "purpose": "Decomposes scenes into individual shots with timing",
+      "type": "python"
+    },
+    {
+      "path": "pipeline/prompt_templates.py",
+      "purpose": "Jinja2 templates for all prompt generation",
+      "type": "python"
+    },
+    {
+      "path": "pipeline/clip_worker.py",
+      "purpose": "Video clip generation via Replicate/HuggingFace/Colab",
+      "type": "python"
+    },
+    {
+      "path": "pipeline/continuity_manager.py",
+      "purpose": "Visual continuity enforcement between clips",
+      "type": "python"
+    },
+    {
+      "path": "pipeline/audio_pipeline.py",
+      "purpose": "TTS narration and music generation",
+      "type": "python"
+    },
+    {
+      "path": "scripts/ffmpeg_tools.sh",
+      "purpose": "FFmpeg command library for stitching and encoding",
+      "type": "bash"
+    },
+    {
+      "path": "config.yaml",
+      "purpose": "User configuration file",
+      "type": "yaml"
+    },
+    {
+      "path": "requirements.txt",
+      "purpose": "Python dependencies",
+      "type": "text"
+    },
+    {
+      "path": "README.md",
+      "purpose": "Documentation and quick start guide",
+      "type": "markdown"
+    },
+    {
+      "path": "sample_run.sh",
+      "purpose": "Example execution script for test video",
+      "type": "bash"
+    },
+    {
+      "path": "tests/test_prompts.py",
+      "purpose": "Unit tests for prompt templates",
+      "type": "python"
+    },
+    {
+      "path": "examples/salt_flats_shots.json",
+      "purpose": "Sample shot sequence for 'Ghosts of the Salt Flats'",
+      "type": "json"
+    }
+  ],
+  "modules": {
+    "scene_splitter": {
+      "input": "user_prompt (string)",
+      "output": "scenes (list of Scene objects)",
+      "dependencies": ["transformers", "huggingface_hub"]
+    },
+    "shot_planner": {
+      "input": "scenes (list)",
+      "output": "shots (list of Shot objects)",
+      "dependencies": ["jinja2"]
+    },
+    "clip_worker": {
+      "input": "shot (Shot object), continuity_context (dict)",
+      "output": "video_path (string)",
+      "dependencies": ["replicate", "diffusers", "opencv-python"]
+    },
+    "continuity_manager": {
+      "input": "video_path (string)",
+      "output": "visual_descriptor (string)",
+      "dependencies": ["transformers", "Pillow"]
+    },
+    "audio_pipeline": {
+      "input": "script (string), duration (float)",
+      "output": "audio_paths (dict)",
+      "dependencies": ["TTS", "bark", "audiocraft"]
+    }
+  },
+  "sample_prompt": "A 12-minute documentary-style film titled 'Ghosts of the Salt Flats' — slow, melancholic, cinematic B-roll, voiceover narrator, desert landscapes, wind-blown salt, one recurring character (a silent traveler wearing a green coat), motifs of reflection and lost machines, warm dusk color grade."
+}

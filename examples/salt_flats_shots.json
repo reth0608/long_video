@@ -1,0 +1,164 @@
+{
+    "sample_prompt": "A 12-minute documentary-style film titled 'Ghosts of the Salt Flats' — slow, melancholic, cinematic B-roll, voiceover narrator, desert landscapes, wind-blown salt, one recurring character (a silent traveler wearing a green coat), motifs of reflection and lost machines, warm dusk color grade.",
+    "target_duration_minutes": 12,
+    "generated_at": "2026-01-16T01:22:00Z",
+    "scenes": [
+        {
+            "id": 1,
+            "title": "Opening - Empty Horizon",
+            "description": "Vast white salt flat stretching to the horizon. Heat shimmer distorts distant mountains. Complete stillness broken only by wind.",
+            "duration": 30,
+            "mood": "melancholic, contemplative",
+            "characters": [],
+            "setting": "Bonneville Salt Flats at dusk",
+            "narration": "There are places where time forgets to move. Where the earth becomes sky, and the sky becomes memory.",
+            "visual_style": "Wide anamorphic, warm orange/amber color grade, shallow depth of field on heat waves"
+        },
+        {
+            "id": 2,
+            "title": "First Glimpse - The Traveler",
+            "description": "Distant silhouette of a figure in a green coat walking slowly across the white expanse. Their reflection visible below.",
+            "duration": 25,
+            "mood": "mysterious, lonely",
+            "characters": [
+                "The Traveler"
+            ],
+            "setting": "Salt flats, golden hour",
+            "narration": "They say a traveler walks these flats. Searching for something the wind took long ago.",
+            "visual_style": "Long lens compression, silhouette against orange sky, dust particles in light"
+        },
+        {
+            "id": 3,
+            "title": "Lost Machine I - The Plane",
+            "description": "Rusted hulk of an old aircraft half-buried in salt. Metal skin peeling, empty cockpit window like a hollow eye.",
+            "duration": 35,
+            "mood": "haunting, nostalgic",
+            "characters": [],
+            "setting": "Crashed vintage aircraft on salt flat",
+            "narration": "The machines came here to die. Or perhaps to dream. It's hard to tell the difference anymore.",
+            "visual_style": "Detail shots, warm patina, rust textures, shallow focus"
+        }
+    ],
+    "shots": [
+        {
+            "id": "1.1",
+            "scene_id": 1,
+            "description": "Extreme wide establishing shot of endless white salt flat meeting orange dusk sky at horizon line. Heat shimmer visible. Anamorphic lens flare from setting sun.",
+            "duration": 8,
+            "camera_angle": "extreme wide",
+            "subject": "landscape/horizon",
+            "movement": "very slow zoom in",
+            "transition_in": "fade from black",
+            "transition_out": "cut",
+            "continuity_notes": "Establish warm color temperature, orange/amber grade",
+            "video_prompt": "Extreme wide shot of vast white salt flats meeting orange dusk sky at horizon. Heat shimmer distorts distant purple mountains. Anamorphic lens flare from setting sun. Warm amber color grade. Cinematic 2.39:1 aspect ratio feel. Very slow subtle zoom in. Documentary style. 8K quality. Photorealistic."
+        },
+        {
+            "id": "1.2",
+            "scene_id": 1,
+            "description": "Low angle close-up of cracked salt surface texture, shallow depth of field, warm dusk light raking across the crystalline surface.",
+            "duration": 6,
+            "camera_angle": "close-up, low angle",
+            "subject": "salt texture",
+            "movement": "static",
+            "transition_in": "cut",
+            "transition_out": "cut",
+            "continuity_notes": "Maintain warm color grade from 1.1, same lighting direction",
+            "video_prompt": "Low angle extreme close-up of cracked white salt flat surface. Hexagonal salt crystal patterns. Warm golden dusk light raking across texture creating long shadows. Shallow depth of field. Macro detail. Warm amber color grade matching previous shot. Static camera. Cinematic documentary B-roll."
+        },
+        {
+            "id": "1.3",
+            "scene_id": 1,
+            "description": "Wide shot of gentle wind carrying salt dust across frame left to right. Mountains visible in distant haze. Sky gradient from orange to deep purple.",
+            "duration": 8,
+            "camera_angle": "wide",
+            "subject": "wind/dust",
+            "movement": "static",
+            "transition_in": "cut",
+            "transition_out": "crossfade",
+            "continuity_notes": "Same location, warm tones, dust particles catching light",
+            "video_prompt": "Wide shot of wind carrying fine white salt dust across frame from left to right. Distant hazy purple mountains on horizon. Sky gradient from warm orange to deep purple. Dust particles catching golden light. Static contemplative camera. Warm amber color grade. Melancholic atmosphere. Cinematic documentary style."
+        },
+        {
+            "id": "2.1",
+            "scene_id": 2,
+            "description": "Extreme long shot, silhouette of person in dark green coat walking slowly from right to left, their reflection perfectly mirrored on wet salt surface below.",
+            "duration": 10,
+            "camera_angle": "extreme wide, eye level",
+            "subject": "The Traveler silhouette",
+            "movement": "very slow pan following subject",
+            "transition_in": "crossfade from 1.3",
+            "transition_out": "cut",
+            "continuity_notes": "Continue warm dusk lighting, introduce reflection motif, character walks slowly",
+            "video_prompt": "Extreme long shot silhouette of solitary figure in weathered dark green coat walking slowly from right to left across endless white salt flats. Perfect mirror reflection visible on thin layer of water on salt surface. Orange dusk sky behind. Warm amber color grade. Very slow pan following subject. Lonely melancholic atmosphere. Cinematic documentary."
+        },
+        {
+            "id": "2.2",
+            "scene_id": 2,
+            "description": "Medium shot from behind of the traveler in weathered green coat walking away from camera. Wind gently moves coat fabric. Dust motes in warm light.",
+            "duration": 8,
+            "camera_angle": "medium, behind subject",
+            "subject": "The Traveler back",
+            "movement": "dolly forward slowly",
+            "transition_in": "cut",
+            "transition_out": "cut",
+            "continuity_notes": "Green coat clearly visible, same warm lighting, character facing away continuing walk",
+            "video_prompt": "Medium shot from behind of traveler in weathered dark green wool coat walking away from camera across salt flats. Wind gently moves coat fabric. Dust motes floating in warm golden light. Slow dolly forward following. Character never turns around. Mysterious lonely atmosphere. Warm amber dusk lighting. Cinematic documentary style."
+        },
+        {
+            "id": "2.3",
+            "scene_id": 2,
+            "description": "Close-up of worn boots walking on salt crust, each step creating small crunching impression, salt dust puffing up with each footfall.",
+            "duration": 7,
+            "camera_angle": "close-up, low angle",
+            "subject": "boots/footsteps",
+            "movement": "tracking alongside",
+            "transition_in": "cut",
+            "transition_out": "crossfade",
+            "continuity_notes": "Same character, maintain walking pace and direction, warm light on salt surface",
+            "video_prompt": "Close-up low angle of worn leather boots walking on white salt crust. Each step creates small crunching impression in crystalline surface. Fine salt dust puffs up with each footfall. Camera tracking alongside at boot level. Warm golden light. Texture detail on both boots and salt. Slow deliberate walking pace. Cinematic documentary close-up."
+        },
+        {
+            "id": "3.1",
+            "scene_id": 3,
+            "description": "Wide establishing shot of abandoned vintage aircraft half-buried in salt. Rusted silver fuselage catching last warm light. Empty windows like dark eyes.",
+            "duration": 10,
+            "camera_angle": "wide",
+            "subject": "crashed aircraft",
+            "movement": "very slow dolly right",
+            "transition_in": "crossfade from 2.3",
+            "transition_out": "cut",
+            "continuity_notes": "New subject (plane) but maintain warm dusk color grade, melancholic tone",
+            "video_prompt": "Wide shot of abandoned vintage propeller aircraft half-buried in white salt flats. 1950s era plane with rusted silver aluminum fuselage catching warm dusk light. Empty cockpit windows like dark hollow eyes. Salt crusted on landing gear. Very slow dolly right revealing full aircraft. Warm amber color grade. Haunting nostalgic atmosphere. Cinematic documentary."
+        },
+        {
+            "id": "3.2",
+            "scene_id": 3,
+            "description": "Detail shot of peeling aluminum skin on aircraft fuselage, rust patterns, rivets, warm patina colors against white salt background.",
+            "duration": 6,
+            "camera_angle": "extreme close-up",
+            "subject": "aircraft texture/rust",
+            "movement": "static",
+            "transition_in": "cut",
+            "transition_out": "cut",
+            "continuity_notes": "Part of same aircraft, rust and patina details, warm light continuing",
+            "video_prompt": "Extreme close-up of peeling aluminum aircraft skin. Beautiful rust patterns in orange and brown. Exposed rivets. Warm patina colors contrasting with white salt crystals. Shallow depth of field. Tactile texture. Warm amber lighting. Static contemplative shot. Documentary detail B-roll. Nostalgic decay aesthetic."
+        }
+    ],
+    "music_prompt": "Ambient drone music, melancholic and vast atmosphere. Very slow tempo 50-60 BPM. Synthesizer pads, distant sparse piano notes, subtle wind samples, bowed guitar harmonics. Style influences: Brian Eno ambient, Godspeed You Black Emperor post-rock, desert soundscape. Contemplative documentary about abandoned places and passage of time. Warm and nostalgic but with underlying sadness. 12 minutes duration.",
+    "narration_full_script": "There are places where time forgets to move. Where the earth becomes sky, and the sky becomes memory. They say a traveler walks these flats. Searching for something the wind took long ago. The machines came here to die. Or perhaps to dream. It's hard to tell the difference anymore.",
+    "color_grade_notes": {
+        "primary": "Warm amber/orange push in highlights",
+        "shadows": "Deep purple-blue for depth",
+        "midtones": "Neutral with slight warmth",
+        "contrast": "Medium-low for dreamy feel",
+        "saturation": "Slightly desaturated except for greens and oranges"
+    },
+    "technical_specs": {
+        "resolution": "1280x720 (720p)",
+        "fps": 24,
+        "codec": "H.264",
+        "audio_sample_rate": 48000,
+        "color_space": "Rec.709"
+    }
+}

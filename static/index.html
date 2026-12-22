@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Video Generator</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app">
+        <!-- Background Effects -->
+        <div class="bg-gradient"></div>
+        <div class="bg-grid"></div>
+        
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">🎬</span>
+                <h1>AI Video Generator</h1>
+            </div>
+            <p class="tagline">Transform your ideas into cinematic videos</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Generation Form -->
+            <section class="card generation-card">
+                <h2>Create New Video</h2>
+                
+                <form id="generateForm">
+                    <div class="form-group">
+                        <label for="prompt">Video Prompt</label>
+                        <textarea 
+                            id="prompt" 
+                            name="prompt" 
+                            rows="4" 
+                            placeholder="Describe your video concept... e.g., 'A cinematic documentary about the mysteries of deep ocean exploration, featuring bioluminescent creatures, dark underwater canyons, and ancient shipwrecks.'"
+                            required
+                        ></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="duration">Duration</label>
+                            <select id="duration" name="duration">
+                                <option value="1">1 minute</option>
+                                <option value="3">3 minutes</option>
+                                <option value="5" selected>5 minutes</option>
+                                <option value="10">10 minutes</option>
+                                <option value="12">12 minutes</option>
+                                <option value="15">15 minutes</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="dryRun">Mode</label>
+                            <select id="dryRun" name="dryRun">
+                                <option value="false">Full Generation</option>
+                                <option value="true">Dry Run (Test)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" id="generateBtn">
+                        <span class="btn-text">Generate Video</span>
+                        <span class="btn-icon">→</span>
+                    </button>
+                </form>
+            </section>
+
+            <!-- Progress Section -->
+            <section class="card progress-card" id="progressCard" style="display: none;">
+                <h2>Generation Progress</h2>
+                
+                <div class="status-badge" id="statusBadge">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Initializing...</span>
+                </div>
+
+                <div class="progress-info">
+                    <div class="progress-stage" id="progressStage">Starting pipeline...</div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="progressBar"></div>
+                    </div>
+                    <div class="progress-details" id="progressDetails">Preparing...</div>
+                </div>
+
+                <div class="pipeline-stages">
+                    <div class="stage" data-stage="scene_splitting">
+                        <span class="stage-icon">📝</span>
+                        <span class="stage-name">Scene Splitting</span>
+                    </div>
+                    <div class="stage" data-stage="shot_planning">
+                        <span class="stage-icon">🎯</span>
+                        <span class="stage-name">Shot Planning</span>
+                    </div>
+                    <div class="stage" data-stage="clip_generation">
+                        <span class="stage-icon">🎥</span>
+                        <span class="stage-name">Clip Generation</span>
+                    </div>
+                    <div class="stage" data-stage="audio_generation">
+                        <span class="stage-icon">🔊</span>
+                        <span class="stage-name">Audio</span>
+                    </div>
+                    <div class="stage" data-stage="stitching">
+                        <span class="stage-icon">✂️</span>
+                        <span class="stage-name">Stitching</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Video Result -->
+            <section class="card video-card" id="videoCard" style="display: none;">
+                <h2>Generated Video</h2>
+                
+                <div class="video-container">
+                    <video id="videoPlayer" controls>
+                        <source id="videoSource" src="" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+
+                <div class="video-actions">
+                    <button class="btn btn-secondary" id="downloadBtn">
+                        <span>⬇️ Download</span>
+                    </button>
+                    <button class="btn btn-secondary" id="newVideoBtn">
+                        <span>➕ New Video</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Previous Videos -->
+            <section class="card videos-list-card">
+                <h2>Previous Videos</h2>
+                <div id="videosList" class="videos-list">
+                    <p class="no-videos">No videos generated yet</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Powered by AI Video Pipeline</p>
+        </footer>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
