@@ -20,9 +20,12 @@ def load(d):
 def init(d, a):
     if (d / "manifest.json").exists():
         sys.exit("Project already exists; use 'next' to resume.")
-    shots = json.loads(Path(a.shots).read_text(encoding="utf-8"))
-    if not shots:
-        sys.exit("Shot list is empty.")
+    try:
+        shots = json.loads(Path(a.shots).read_text(encoding="utf-8"))
+    except (OSError, ValueError, TypeError) as exc:
+        sys.exit(f"Cannot read shot list: {exc}")
+    if not isinstance(shots, list) or not shots or not all(isinstance(s, dict) for s in shots):
+        sys.exit("Shot list must be a non-empty JSON list of objects.")
     seen = set()
     for i, s in enumerate(shots):
         sid = str(s.get("id", ""))
@@ -31,7 +34,11 @@ def init(d, a):
         seen.add(sid)
         if not str(s.get("prompt", "")).strip():
             sys.exit(f"Shot {sid}: empty prompt")
-        if not 2 <= float(s.get("duration", 0)) <= a.max_clip:
+        try:
+            length = float(s.get("duration", 0))
+        except (TypeError, ValueError):
+            sys.exit(f"Shot {sid}: duration must be a number")
+        if not 2 <= length <= a.max_clip:
             sys.exit(f"Shot {sid}: duration must be 2 to {a.max_clip} s")
         s.update(id=sid, status="pending", attempts=0, clip=None)
     d.mkdir(parents=True, exist_ok=True)
@@ -48,11 +55,15 @@ def next_shot(d, a):
             out = dict(s)
             if s.get("continuation") and previous:
                 frame = (d / f"{s['id']}_start.png").resolve()
-                vp._run(["-sseof", "-1", "-i", previous, "-update", "1", frame])
+                # Trim first, so the seam frame is the last one that survives stitching.
+                trimmed = d / "seam.mp4"
+                vp.normalize_clip(previous["clip"], trimmed, float(previous["duration"]),
+                                  a.resolution, 24)
+                vp._run(["-sseof", "-1", "-i", trimmed, "-update", "1", frame])
                 out["start_frame"] = str(frame)
             print(json.dumps(out, indent=2))
             return
-        previous = s["clip"]
+        previous = s
     print(json.dumps({"complete": True}))
 
 
@@ -66,6 +77,10 @@ def record(d, a):
         if not vp.is_valid_video(a.clip):
             save(d, m)
             sys.exit(f"Not a usable video: {a.clip}")
+        got = vp.duration_of(a.clip)
+        if got < float(s["duration"]) - 0.25:
+            save(d, m)
+            sys.exit(f"Clip is {got:.1f}s but shot {s['id']} needs {s['duration']}s")
         s.update(status="done", clip=str(Path(a.clip).resolve()))
     save(d, m)
     print(json.dumps(s))
